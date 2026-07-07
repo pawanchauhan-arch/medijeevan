@@ -1,0 +1,118 @@
+import { Hospital } from "../types/hospital";
+
+export const hospitals: Hospital[] = [
+  {
+    id: "1",
+    slug: "apollo-hospitals-delhi",
+    name: "Apollo Spectra Hospitals",
+    city: "New Delhi",
+    image: "/images/hospitals/apollo.avif",
+    accreditation: ["JCI", "NABH"],
+    specialties: [
+      "Cardiology",
+      "Oncology",
+      "Neurosurgery",
+      "Organ Transplant",
+    ],
+    beds: 700,
+    doctors: 450,
+    established: 1996,
+    description:
+      "One of India's leading multi-specialty hospitals providing advanced medical care with internationally recognized specialists.",
+  },
+  {
+    id: "2",
+    slug: "medanta-gurugram",
+    name: "Medanta - The Medicity",
+    city: "Gurugram",
+    image: "/images/hospitals/medanta.jpg",
+    accreditation: ["JCI", "NABH"],
+    specialties: [
+      "Cardiac",
+      "Liver Transplant",
+      "Neurology",
+      "Orthopedics",
+    ],
+    beds: 1250,
+    doctors: 900,
+    established: 2009,
+    description:
+      "A globally recognized super-specialty hospital known for complex surgeries and organ transplant programs.",
+  },
+  {
+    id: "3",
+    slug: "fortis-memorial",
+    name: "Fortis Hospital",
+    city: "Gurugram",
+    image: "/images/hospitals/fortis.avif",
+    accreditation: ["JCI", "NABH"],
+    specialties: [
+      "Cancer Care",
+      "Cardiology",
+      "Orthopedics",
+      "Kidney Transplant",
+    ],
+    beds: 1000,
+    doctors: 400,
+    established: 2013,
+    description:
+      "A world-class tertiary care hospital offering advanced treatment across major medical specialties.",
+  },
+  {
+    id: "4",
+    slug: "max-super-speciality",
+    name: "Max  Hospital",
+    city: "New Delhi",
+    image: "/images/hospitals/max.avif",
+    accreditation: ["NABH"],
+    specialties: [
+      "Neurology",
+      "Oncology",
+      "Cardiology",
+      "Robotic Surgery",
+    ],
+    beds: 550,
+    doctors: 350,
+    established: 2006,
+    description:
+      "Known for excellence in minimally invasive surgeries, cancer treatment, and comprehensive patient care.",
+  },
+  {
+    id: "5",
+    slug: "yashoda-hospital",
+    name: "Yashoda Hospital",
+    city: "Gurugram",
+    image: "/images/hospitals/yashoda.jpg",
+    accreditation: ["JCI", "NABH"],
+    specialties: [
+      "Orthopedics",
+      "Spine Surgery",
+      "Oncology",
+      "Cardiology",
+    ],
+    beds: 400,
+    doctors: 300,
+    established: 2007,
+    description:
+      "A premium multi-specialty hospital offering advanced diagnostics and personalized treatment plans.",
+  },
+  {
+    id: "6",
+    slug: "manipal-hospitals",
+    name: "Manipal Hospitals",
+    city: "Bengaluru",
+    image: "/images/hospitals/manipal.webp",
+    accreditation: ["NABH"],
+    specialties: [
+      "Nephrology",
+      "Urology",
+      "Cardiology",
+      "Orthopedics",
+    ],
+    beds: 650,
+    doctors: 500,
+    established: 1991,
+    description:
+      "One of India's largest healthcare networks delivering advanced care across multiple specialties.",
+  },
+];

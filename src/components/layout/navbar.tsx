@@ -24,7 +24,7 @@ export function Navbar() {
 
             <div>
               <h2 className="text-lg font-bold text-slate-900">
-                MediCare India
+                MediJeevan 
               </h2>
 
               <p className="text-xs text-slate-500">

@@ -1,20 +1,26 @@
 export interface Treatment {
   id: string;
-  slug: string;
+  slug?: string;
 
-  name: string;
+  name?: string;
 
-  description: string;
+  description?: string;
 
-  startingPrice: number;
+  startingPrice?: string;
 
-  currency: string;
+  currency?: string;
 
-  duration: string;
+  duration?: string;
 
-  recoveryTime: string;
+  recoveryTime?: string;
 
-  hospitals: string[];
+  hospitals?: string[];
 
-  image: string;
+  image?: string;
+
+  title?: string;
+
+  shortDescription?: string;
+
+  recovery?: string;
 }

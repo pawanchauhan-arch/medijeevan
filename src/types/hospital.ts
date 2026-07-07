@@ -1,17 +1,22 @@
 export interface Hospital {
   id: string;
+  slug: string;
 
   name: string;
-
-  slug: string;
 
   city: string;
 
   image: string;
 
-  description: string;
+  accreditation: string[];
 
   specialties: string[];
 
-  treatments: string[];
+  beds: number;
+
+  doctors: number;
+
+  established: number;
+
+  description: string;
 }
