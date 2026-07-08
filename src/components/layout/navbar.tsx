@@ -3,13 +3,13 @@ import { Stethoscope } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "../../components/common/container";
-
+import { ROUTES } from "../../constants/routes";
 const navigation = [
-  { name: "Home", href: "/" },
-  { name: "Treatments", href: "/treatments" },
-  { name: "Hospitals", href: "/hospitals" },
-  { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
+  { name: "Home", href: ROUTES.HOME },
+  { name: "Treatments", href: ROUTES.TREATMENTS },
+  { name: "Hospitals", href: ROUTES.HOSPITALS },
+  { name: "About", href: ROUTES.ABOUT },
+  { name: "Contact", href: ROUTES.CONTACT },
 ];
 
 export function Navbar() {
@@ -23,9 +23,7 @@ export function Navbar() {
             </div>
 
             <div>
-              <h2 className="text-lg font-bold text-slate-900">
-                MediJeevan 
-              </h2>
+              <h2 className="text-lg font-bold text-slate-900">MediJeevan</h2>
 
               <p className="text-xs text-slate-500">
                 International Patient Services
@@ -45,8 +43,10 @@ export function Navbar() {
             ))}
           </nav>
 
-          <Link href="/contact">
-            <Button className="hidden lg:inline-flex">Free Consultation</Button>
+          <Link href={ROUTES.CONTACT}>
+            <Button className="hidden lg:inline-flex">
+              Get Free Medical Opinion
+            </Button>
           </Link>
         </div>
       </Container>
