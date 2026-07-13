@@ -26,92 +26,68 @@ export function AdminInquiryEmail({
       />
 
       <EmailSection title="👤 Patient Information">
-        <InfoRow
-          label="Reference ID"
-          value={referenceId}
-        />
+        <InfoRow label="Reference ID" value={referenceId} />
 
-        <InfoRow
-          label="Full Name"
-          value={data.fullName}
-        />
+        <InfoRow label="Full Name" value={data.fullName} />
 
-        <InfoRow
-          label="Country"
-          value={data.country}
-        />
+        <InfoRow label="Country" value={data.country} />
 
-        <InfoRow
-          label="WhatsApp"
-          value={data.whatsapp}
-        />
+        <InfoRow label="WhatsApp" value={data.whatsapp} />
 
-        <InfoRow
-          label="Email"
-          value={data.email}
-        />
+        <InfoRow label="Email" value={data.email} />
 
-        <InfoRow
-          label="Age"
-          value={data.age || "-"}
-        />
+        <InfoRow label="Age" value={data.age || "-"} />
 
-        <InfoRow
-          label="Gender"
-          value={data.gender || "-"}
-        />
+        <InfoRow label="Gender" value={data.gender || "-"} />
       </EmailSection>
 
       <Divider />
 
       <EmailSection title="🏥 Medical Information">
-        <InfoRow
-          label="Treatment"
-          value={data.treatment || "-"}
-        />
+        <InfoRow label="Treatment" value={data.treatment || "-"} />
 
         <InfoRow
           label="Preferred Hospital"
           value={data.preferredHospital || "-"}
         />
 
-        <InfoRow
-          label="Previous Surgery"
-          value={data.previousSurgery || "-"}
-        />
+        <InfoRow label="Previous Surgery" value={data.previousSurgery || "-"} />
 
-        <InfoRow
-          label="Current Medications"
-          value={data.medications || "-"}
-        />
+        <InfoRow label="Current Medications" value={data.medications || "-"} />
       </EmailSection>
 
       <Divider />
 
       <EmailSection title="🩺 Medical Condition">
-        <p
+        <div
           style={{
-            margin: 0,
-            lineHeight: 1.7,
+            background: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            borderRadius: 8,
+            padding: 18,
             color: "#334155",
+            lineHeight: 1.8,
           }}
         >
           {data.medicalCondition || "-"}
-        </p>
+        </div>
       </EmailSection>
 
       <Divider />
 
       <EmailSection title="📝 Additional Notes">
-        <p
+        <div
           style={{
-            margin: 0,
-            lineHeight: 1.7,
+            background: "#f8fafc",
+            border: "1px solid #e2e8f0",
+            borderRadius: 8,
+            padding: 18,
             color: "#334155",
+            lineHeight: 1.8,
           }}
         >
           {data.additionalNotes || "-"}
-        </p>
+        </div>
       </EmailSection>
 
       <Divider />
@@ -125,10 +101,7 @@ export function AdminInquiryEmail({
           })}
         />
 
-        <InfoRow
-          label="Source"
-          value="MediJeevan Website"
-        />
+        <InfoRow label="Source" value="MediJeevan Website" />
       </EmailSection>
 
       <EmailFooter />

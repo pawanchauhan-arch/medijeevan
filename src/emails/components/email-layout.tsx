@@ -2,25 +2,24 @@ interface EmailLayoutProps {
   children: React.ReactNode;
 }
 
-export function EmailLayout({
-  children,
-}: EmailLayoutProps) {
+export function EmailLayout({ children }: EmailLayoutProps) {
   return (
     <div
       style={{
         background: "#f8fafc",
         padding: "40px 20px",
-        fontFamily: "Arial, Helvetica, sans-serif",
+        fontFamily: "'Segoe UI', Arial, Helvetica, sans-serif",
       }}
     >
       <div
         style={{
-          maxWidth: 700,
+          maxWidth: "720px",
           margin: "0 auto",
-          background: "#ffffff",
-          borderRadius: 12,
-          overflow: "hidden",
+          backgroundColor: "#ffffff",
           border: "1px solid #e2e8f0",
+          borderRadius: "14px",
+          overflow: "hidden",
+          boxShadow: "0 6px 18px rgba(15,23,42,0.08)",
         }}
       >
         {children}

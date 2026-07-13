@@ -44,30 +44,15 @@ export function PatientConfirmationEmail({
       <Divider />
 
       <EmailSection title="Your Inquiry">
-        <InfoRow
-          label="Reference ID :- "
-          value={referenceId}
-        />
+        <InfoRow label="Reference ID  " value={referenceId} />
 
-        <InfoRow
-          label="Treatment :- "
-          value={data.treatment || "-"}
-        />
+        <InfoRow label="Treatment  " value={data.treatment || "-"} />
 
-        <InfoRow
-          label="Country :- "
-          value={data.country}
-        />
+        <InfoRow label="Country" value={data.country} />
 
-        <InfoRow
-          label="Email :- "
-          value={data.email}
-        />
+        <InfoRow label="Email  " value={data.email} />
 
-        <InfoRow
-          label="WhatsApp :- "
-          value={data.whatsapp}
-        />
+        <InfoRow label="WhatsApp  " value={data.whatsapp} />
       </EmailSection>
 
       <Divider />

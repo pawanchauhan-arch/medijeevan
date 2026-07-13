@@ -10,18 +10,18 @@ export function EmailSection({
   return (
     <div
       style={{
-        padding: "28px 32px",
+        padding: "28px 36px",
       }}
     >
-      <h3
+      <h2
         style={{
-          marginTop: 0,
-          marginBottom: 20,
+          margin: "0 0 22px",
+          fontSize: "22px",
           color: "#0f766e",
         }}
       >
         {title}
-      </h3>
+      </h2>
 
       {children}
     </div>

@@ -1,6 +1,6 @@
 interface InfoRowProps {
   label: string;
-  value?: React.ReactNode;
+  value: React.ReactNode;
 }
 
 export function InfoRow({
@@ -8,17 +8,39 @@ export function InfoRow({
   value,
 }: InfoRowProps) {
   return (
-    <div
+    <table
+      width="100%"
+      cellPadding={0}
+      cellSpacing={0}
       style={{
-        display: "flex",
-        justifyContent: "space-between",
-        padding: "12px 0",
-        borderBottom: "1px solid #e2e8f0",
+        borderBottom: "1px solid #e5e7eb",
       }}
     >
-      <strong>{label}</strong>
+      <tbody>
+        <tr>
+          <td
+            style={{
+              width: "180px",
+              padding: "14px 0",
+              fontWeight: 600,
+              color: "#0f172a",
+              verticalAlign: "top",
+            }}
+          >
+            {label}
+          </td>
 
-      <span>{value || "-"}</span>
-    </div>
+          <td
+            style={{
+              padding: "14px 0",
+              color: "#475569",
+              lineHeight: 1.6,
+            }}
+          >
+            {value}
+          </td>
+        </tr>
+      </tbody>
+    </table>
   );
 }

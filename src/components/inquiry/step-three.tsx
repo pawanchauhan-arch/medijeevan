@@ -14,11 +14,8 @@ interface StepThreeProps {
   form: InquiryFormMethods;
   previous: () => void;
 }
-
-export function StepThree({
-  form,
-  previous,
-}: StepThreeProps) {
+import { useRouter } from "next/navigation";
+export function StepThree({ form, previous }: StepThreeProps) {
   const {
     control,
     watch,
@@ -26,7 +23,7 @@ export function StepThree({
     handleSubmit,
     formState: { errors },
   } = form;
-
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const files = watch("reports");
@@ -35,25 +32,36 @@ export function StepThree({
     try {
       setIsSubmitting(true);
 
-      // NOTE:
-      // File uploads (reports) are NOT sent yet.
-      // We'll implement FormData in the next phase.
+      const formData = new FormData();
+      formData.append("fullName", data.fullName);
+      formData.append("country", data.country);
+      formData.append("whatsapp", data.whatsapp);
+      formData.append("email", data.email);
+      formData.append("age", data.age || "");
+      formData.append("gender", data.gender || "");
+      formData.append("treatment", data?.treatment ?? "");
+      formData.append("medicalCondition", data.medicalCondition ?? "");
+      formData.append("preferredHospital", data.preferredHospital || "");
+      formData.append("previousSurgery", data.previousSurgery || "");
+      formData.append("medications", data.medications || "");
+      formData.append("additionalNotes", data.additionalNotes || "");
 
-      const payload = {
-        ...data,
-        reports: undefined,
-      };
+      // Step 3
+      formData.append("consent", String(data.consent));
+
+      // Reports
+      if (data.reports) {
+        Array.from(data.reports).forEach((file) => {
+          formData.append("reports", file as any);
+        });
+      }
 
       const response = await fetch("/api/inquiry", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
+        body: formData,
       });
 
       if (!response.ok) {
-        
         throw new Error("Failed to submit inquiry.");
       }
 
@@ -61,15 +69,9 @@ export function StepThree({
 
       console.log("Inquiry Submitted:", result);
 
-      // TODO
-      // router.push("/thank-you");
-
+      router.push(`/thank-you?ref=${result.referenceId}`);
     } catch (error) {
       console.error(error);
-
-      // TODO
-      // toast.error("Something went wrong. Please try again.");
-
     } finally {
       setIsSubmitting(false);
     }
@@ -80,9 +82,7 @@ export function StepThree({
       {/* Heading */}
 
       <div>
-        <h3 className="text-2xl font-bold text-slate-900">
-          Upload Reports
-        </h3>
+        <h3 className="text-2xl font-bold text-slate-900">Upload Reports</h3>
 
         <p className="mt-2 text-slate-600">
           Upload your medical reports so our specialists can review your case.
@@ -94,9 +94,7 @@ export function StepThree({
       <div className="rounded-2xl border-2 border-dashed border-slate-300 p-10 text-center transition hover:border-teal-600">
         <Upload className="mx-auto mb-4 h-10 w-10 text-teal-700" />
 
-        <p className="font-semibold">
-          Upload Medical Reports
-        </p>
+        <p className="font-semibold">Upload Medical Reports</p>
 
         <p className="mt-2 text-sm text-slate-500">
           PDF, JPG, JPEG or PNG (Multiple files supported)
@@ -110,15 +108,7 @@ export function StepThree({
               type="file"
               multiple
               accept=".pdf,.jpg,.jpeg,.png"
-              className="mt-6 block w-full text-sm
-                file:mr-4
-                file:rounded-lg
-                file:border-0
-                file:bg-teal-700
-                file:px-4
-                file:py-2
-                file:text-white
-                hover:file:bg-teal-800"
+              className="mt-6 block w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-teal-700 file:px-4 file:py-2 file:text-white hover:file:bg-teal-800"
               onChange={(e) => field.onChange(e.target.files)}
             />
           )}
@@ -126,15 +116,11 @@ export function StepThree({
 
         {files && files.length > 0 && (
           <div className="mt-6 rounded-xl bg-green-50 p-4 text-left">
-            <p className="font-medium text-green-700">
-              Selected Files
-            </p>
+            <p className="font-medium text-green-700">Selected Files</p>
 
             <ul className="mt-2 space-y-1 text-sm text-green-600">
               {Array.from(files).map((file, index) => (
-                <li key={index}>
-                  • {(file as File).name}
-                </li>
+                <li key={index}>• {(file as File).name}</li>
               ))}
             </ul>
           </div>
@@ -155,16 +141,13 @@ export function StepThree({
           />
 
           <span className="text-sm text-slate-600">
-            I consent to MediJeevan storing my information and
-            securely sharing it with partner hospitals for medical
-            evaluation.
+            I consent to MediJeevan storing my information and securely sharing
+            it with partner hospitals for medical evaluation.
           </span>
         </label>
 
         {errors.consent && (
-          <p className="mt-2 text-sm text-red-500">
-            {errors.consent.message}
-          </p>
+          <p className="mt-2 text-sm text-red-500">{errors.consent.message}</p>
         )}
       </div>
 

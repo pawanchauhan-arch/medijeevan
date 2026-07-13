@@ -7,37 +7,50 @@ import { inquirySchema } from "../../../validation/inquiry";
 
 export async function POST(request: NextRequest) {
   try {
-    debugger;
-    const body = await request.json();
+    const formData = await request.formData();
+     const referenceId = `MJ-${Date.now()}`;
+    const uploadedFiles = formData.getAll("reports") as File[];
 
-    const data = inquirySchema.parse(body);
+    const data = inquirySchema.parse({
+      fullName: formData.get("fullName") as string,
+      country: formData.get("country") as string,
+      whatsapp: formData.get("whatsapp") as string,
+      email: formData.get("email") as string,
+      age: formData.get("age") as string,
+      gender: formData.get("gender") as string,
+      treatment: formData.get("treatment") as string,
+      medicalCondition: formData.get("medicalCondition") as string,
+      preferredHospital: formData.get("preferredHospital") as string,
+      previousSurgery: formData.get("previousSurgery") as string,
+      medications: formData.get("medications") as string,
+      additionalNotes: formData.get("additionalNotes") as string,
+      consent: formData.get("consent") === "true"
+    });
 
-    const referenceId = `MJ-${Date.now()}`;
 
-    // Email to MediJeevan
+    const attachments = await Promise.all(
+      uploadedFiles
+        .filter((file) => file.size > 0)
+        .map(async (file) => ({
+          filename: file.name,
+          content: Buffer.from(await file.arrayBuffer()),
+        })),
+    );
+   
+
     await resend.emails.send({
       from: EMAIL.FROM,
       to: EMAIL.TO,
       subject: `🚨 New Inquiry - ${data.fullName}`,
-      react: (
-        <AdminInquiryEmail
-          data={data}
-          referenceId={referenceId}
-        />
-      ),
+      react: <AdminInquiryEmail data={data} referenceId={referenceId} />,
+      attachments,
     });
 
-    // Confirmation Email to Patient
     await resend.emails.send({
       from: EMAIL.FROM,
       to: data.email,
       subject: "We've received your medical inquiry",
-      react: (
-        <PatientConfirmationEmail
-          data={data}
-          referenceId={referenceId}
-        />
-      ),
+      react: <PatientConfirmationEmail data={data} referenceId={referenceId} />,
     });
 
     return NextResponse.json({
@@ -46,7 +59,6 @@ export async function POST(request: NextRequest) {
       referenceId,
     });
   } catch (error) {
-    console.error("Inquiry API Error:", error);
 
     return NextResponse.json(
       {
@@ -55,7 +67,7 @@ export async function POST(request: NextRequest) {
       },
       {
         status: 500,
-      }
+      },
     );
   }
 }
